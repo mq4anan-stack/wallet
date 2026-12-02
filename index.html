@@ -94,6 +94,17 @@ nav .tab.on{color:var(--rose);font-weight:700}nav .tab.on b{filter:none;opacity:
 .pin img{width:84px;height:84px;border-radius:22px}
 .dots{display:flex;gap:14px;direction:ltr}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--rose)}.dots i.on{background:var(--rose)}
 .pad{display:grid;grid-template-columns:repeat(3,74px);gap:12px;direction:ltr}.pad button{height:74px;border-radius:50%;background:var(--card);font-size:27px}
+.hbtn{display:flex;gap:8px;align-items:center}
+.gear{width:38px;height:38px;border-radius:50%;background:var(--card);font-size:18px}
+.sect{background:var(--card);border-radius:22px;padding:14px 16px;margin-top:12px}
+.sect h3{margin:0 0 4px;font-size:15px}.sect p{margin:0 0 8px;font-size:12px;color:var(--mute);line-height:1.6}
+.f{display:block;width:100%;border:0;outline:0;background:var(--bg);border-radius:14px;padding:13px 14px;font-size:16px;margin-top:8px;color:var(--ink)}
+.f.num{direction:ltr;text-align:right}
+.btn2{width:100%;background:var(--rose2);color:var(--rose);border-radius:16px;padding:14px;font-size:15px;font-weight:700;margin-top:10px}
+.btn2.dark{background:var(--ink);color:#fff}.btn2.plain{background:var(--bg);color:var(--ink)}
+.goal{background:var(--card);border-radius:22px;padding:16px;margin-top:12px}
+.goal .gh{display:flex;justify-content:space-between;font-size:14px}.goal .bar{background:var(--mint2)}.goal .bar i{background:var(--mint)}
+.goal small{display:block;font-size:12px;color:var(--mute);margin-top:6px}
 .demo{background:var(--ink);color:#fff;font-size:12px;text-align:center;padding:7px;border-radius:12px;margin-bottom:10px}
 </style>
 </head>
@@ -109,7 +120,7 @@ nav .tab.on{color:var(--rose);font-weight:700}nav .tab.on b{filter:none;opacity:
 
 <div id="app" class="hide">
   <div id="demo" class="demo hide">وضع المعاينة — بيانات تجريبية لا تُحفظ</div>
-  <div class="top"><div><h1 id="hello">محفظتي</h1><p id="sub"></p></div><button class="sync" id="sync">…</button></div>
+  <div class="top"><div><h1 id="hello">محفظتي</h1><p id="sub"></p></div><div class="hbtn"><button class="sync" id="sync">…</button><button class="gear" id="gear" aria-label="الإعدادات">⚙️</button></div></div>
 
   <section id="vHome">
     <div class="wallet"><small>معي الآن</small><div class="big" id="bal">0</div><div class="usd" id="balUsd"></div>
@@ -136,6 +147,7 @@ nav .tab.on{color:var(--rose);font-weight:700}nav .tab.on b{filter:none;opacity:
 
   <section id="vSave" class="hide">
     <div class="piggy"><div class="pg">🐷</div><small>في الحصّالة</small><div class="big" id="sav">0</div><small id="savPct"></small></div>
+    <div class="goal" id="goal"></div>
     <div class="two-btn"><button id="savIn">＋ أضيفي للحصّالة</button><button id="savOut">↩ اسحبي منها</button></div>
     <div class="sec"><h2>حركات الحصّالة</h2></div>
     <div id="savList"></div>
@@ -160,6 +172,32 @@ nav .tab.on{color:var(--rose);font-weight:700}nav .tab.on b{filter:none;opacity:
   <input class="note" id="note" maxlength="80" placeholder="ملاحظة (اختياري)" autocomplete="off">
   <div class="err" id="addErr"></div>
   <button class="primary" id="save">حفظ</button>
+</div></div>
+
+<div id="setVeil" class="veil hide"><div class="sheet">
+  <div class="grab"></div>
+  <div class="hd"><h2>الإعدادات</h2><button class="rnd" id="setClose" aria-label="إغلاق" style="background:var(--card)">✕</button></div>
+  <div class="sect"><h3>حسابي</h3>
+    <input class="f" id="sName" maxlength="30" placeholder="اسمك (يظهر في الترحيب)" autocomplete="off">
+    <h3 style="margin-top:14px">هدف الحصّالة 🎯</h3>
+    <input class="f" id="sGoalName" maxlength="40" placeholder="لماذا تدّخرين؟ (مثال: سماعة طبية)" autocomplete="off">
+    <input class="f num" id="sGoalAmt" inputmode="numeric" placeholder="مبلغ الهدف بالليرة" autocomplete="off">
+    <div class="err" id="sErr1"></div><button class="btn2" id="sSave">حفظ</button></div>
+  <div class="sect"><h3>الرمز السري</h3><p>أربعة أرقام تفتحين بها المحفظة.</p>
+    <input class="f num" id="sPin1" type="password" inputmode="numeric" maxlength="4" placeholder="الرمز الجديد" autocomplete="off">
+    <input class="f num" id="sPin2" type="password" inputmode="numeric" maxlength="4" placeholder="أعيدي كتابته" autocomplete="off">
+    <div class="err" id="sErr2"></div><button class="btn2" id="sPinSave">تغيير الرمز</button>
+    <button class="btn2 plain" id="sLock">🔒 قفل التطبيق الآن</button></div>
+  <div class="sect"><h3>إعدادات المشرف 🔐</h3><p>سعر الدولار وحد الصرف الشهري. تحتاج رمز المشرف.</p>
+    <div id="admLock"><input class="f num" id="aPin" type="password" inputmode="numeric" maxlength="4" placeholder="رمز المشرف" autocomplete="off">
+      <div class="err" id="aErr0"></div><button class="btn2 dark" id="aOpen">فتح</button></div>
+    <div id="admBox" class="hide">
+      <p style="margin-top:8px">سعر الدولار (ل.س)</p><input class="f num" id="aRate" inputmode="numeric" autocomplete="off">
+      <p style="margin-top:10px">حد الصرف الشهري (دولار)</p><input class="f num" id="aLimit" inputmode="numeric" autocomplete="off">
+      <p style="margin-top:10px">تغيير الرموز (اتركها فارغة إن لم ترد التغيير)</p>
+      <input class="f num" id="aNewPin" type="password" inputmode="numeric" maxlength="4" placeholder="رمز جديد للطالبة" autocomplete="off">
+      <input class="f num" id="aNewAdmin" type="password" inputmode="numeric" maxlength="4" placeholder="رمز جديد للمشرف" autocomplete="off">
+      <div class="err" id="aErr"></div><button class="btn2 dark" id="aSave">حفظ إعدادات المشرف</button></div></div>
 </div></div>
 
 <div id="toast" class="toast hide"></div>
@@ -239,6 +277,8 @@ function api(body,ok,fail){
   if(!LIVE){setTimeout(function(){
       if(body.fn==="cancel")state.tx.forEach(function(x){if(x.id===body.id)x.off=true});
       if(body.fn==="sync")(body.items||[]).forEach(function(p){state.tx.push({id:state.tx.length+2,ts:today()+" 12:00",type:p.type,amount:p.amount,cur:p.cur,syp:p.cur==="USD"?p.amount*state.settings.rate:p.amount,cat:p.cat,note:p.note,off:false})});
+      if(body.fn==="set"){var d=body.data||{};if(d.name!==undefined)state.settings.name=d.name;if(d.goalName!==undefined)state.settings.goalName=d.goalName;if(d.goalAmount!==undefined)state.settings.goalAmount=+d.goalAmount||0}
+      if(body.fn==="admin"){var a=body.data||{};if(a.rate)state.settings.rate=+a.rate;if(a.limitUSD)state.settings.limitUSD=+a.limitUSD}
       ok({ok:true,state:state})},200);return}
   body.pin=pin;
   fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),redirect:"follow"})
@@ -344,6 +384,16 @@ function render(){
   $("tip").textContent="💡 "+TIPS[Math.floor(new Date(td+"T00:00:00Z").getTime()/864e5)%TIPS.length];
   $("sav").textContent=fmt(r.savings);
   $("savPct").textContent=r.inc>0&&r.savings>0?"ادّخرتِ "+Math.round(r.savings/r.inc*100)+"% من كل ما استلمتِه":"ابدئي ولو بمبلغ صغير";
+  var g=$("goal"),ga=+state.settings.goalAmount||0;g.textContent="";
+  if(ga>0){
+    var gp=Math.max(0,Math.min(1,r.savings/ga));
+    g.innerHTML='<div class="gh"><b></b><span></span></div><div class="bar"><i></i></div><small></small>';
+    g.querySelector("b").textContent="🎯 "+(state.settings.goalName||"هدفي");g.querySelector("span").textContent=Math.round(gp*100)+"%";
+    g.querySelector("i").style.width=Math.round(gp*100)+"%";
+    g.querySelector("small").textContent=r.savings>=ga?"🎉 مبروك! وصلتِ إلى هدفك ("+fmt(ga)+" ل.س)":"باقي "+fmt(ga-r.savings)+" ل.س من "+fmt(ga);
+  }else{
+    var gb=document.createElement("button");gb.className="btn2";gb.style.marginTop="0";gb.textContent="🎯 حدّدي هدفًا لحصّالتك";gb.onclick=openSet;g.appendChild(gb);
+  }
   fill($("savList"),all.filter(function(t){return t.type==="sav"||t.type==="wd"}),false,"لا حركات في الحصّالة بعد",false);
   badge();
 }
@@ -388,10 +438,54 @@ $("save").onclick=function(){
   sync(true);
 };
 
+/* ---- settings ---- */
+function numVal(id){var s=$(id).value.replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[,،\s]/g,"");return s===""?"":(isFinite(+s)?+s:NaN)}
+function digits(id){return $(id).value.replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).trim()}
+function netErr(e){return e==="NET"?"يحتاج اتصالًا بالإنترنت":e==="APIN"?"رمز المشرف غير صحيح":e==="PIN_LOCK"?"محاولات كثيرة. انتظر 10 دقائق.":e==="SAME"?"رمز الطالبة ورمز المشرف يجب أن يختلفا":"تعذّر الحفظ. حاولي مجددًا."}
+var admPin="";
+function openSet(){
+  $("sName").value=state.settings.name||"";$("sGoalName").value=state.settings.goalName||"";$("sGoalAmt").value=state.settings.goalAmount?state.settings.goalAmount:"";
+  ["sPin1","sPin2","aPin","aNewPin","aNewAdmin"].forEach(function(i){$(i).value=""});
+  ["sErr1","sErr2","aErr0","aErr"].forEach(function(i){$(i).textContent=""});
+  admPin="";$("admLock").classList.remove("hide");$("admBox").classList.add("hide");$("setVeil").classList.remove("hide");
+}
+$("gear").onclick=openSet;
+$("setClose").onclick=function(){$("setVeil").classList.add("hide")};
+$("setVeil").onclick=function(e){if(e.target===$("setVeil"))$("setVeil").classList.add("hide")};
+$("sSave").onclick=function(){
+  var ga=numVal("sGoalAmt");
+  if(ga!==""&&!(ga>=0)){$("sErr1").textContent="مبلغ الهدف يجب أن يكون رقمًا";return}
+  api({fn:"set",data:{name:$("sName").value.trim(),goalName:$("sGoalName").value.trim(),goalAmount:ga===""?0:ga}},
+    function(j){state=j.state;persist();render();$("sErr1").textContent="";toast("تم الحفظ ✓")},function(e){$("sErr1").textContent=netErr(e)});
+};
+$("sPinSave").onclick=function(){
+  var a=digits("sPin1"),b=digits("sPin2");
+  if(!/^\d{4}$/.test(a)){$("sErr2").textContent="الرمز أربعة أرقام";return}
+  if(a!==b){$("sErr2").textContent="الرمزان غير متطابقين";return}
+  api({fn:"set",data:{newPin:a}},function(j){pin=a;store("w_pin",a);state=j.state;persist();$("sPin1").value="";$("sPin2").value="";$("sErr2").textContent="";toast("تغيّر الرمز ✓")},
+    function(e){$("sErr2").textContent=netErr(e)});
+};
+$("sLock").onclick=function(){store("w_pin",null);$("setVeil").classList.add("hide");showPin("")};
+$("aOpen").onclick=function(){
+  var p=digits("aPin");if(!/^\d{4}$/.test(p)){$("aErr0").textContent="رمز المشرف أربعة أرقام";return}
+  api({fn:"admin",adminPin:p,data:{}},function(j){admPin=p;state=j.state;$("aRate").value=state.settings.rate;$("aLimit").value=state.settings.limitUSD;
+      $("admLock").classList.add("hide");$("admBox").classList.remove("hide")},function(e){$("aErr0").textContent=netErr(e)});
+};
+$("aSave").onclick=function(){
+  var rt=numVal("aRate"),lm=numVal("aLimit"),np=digits("aNewPin"),na=digits("aNewAdmin");
+  if(!(rt>0)){$("aErr").textContent="اكتب سعر الدولار";return}
+  if(!(lm>0)){$("aErr").textContent="اكتب حد الصرف";return}
+  if((np&&!/^\d{4}$/.test(np))||(na&&!/^\d{4}$/.test(na))){$("aErr").textContent="كل رمز أربعة أرقام";return}
+  var d={rate:rt,limitUSD:lm};if(np)d.newPin=np;if(na)d.newAdminPin=na;
+  api({fn:"admin",adminPin:admPin,data:d},function(j){
+      if(np){pin=np;store("w_pin",np)}if(na)admPin=na;state=j.state;persist();render();$("aNewPin").value="";$("aNewAdmin").value="";$("aErr").textContent="";toast("حُفظت إعدادات المشرف ✓")},
+    function(e){$("aErr").textContent=netErr(e)});
+};
+
 /* ---- start ---- */
 if(!LIVE){
   $("demo").classList.remove("hide");
-  state={settings:{rate:16000,limitUSD:100,name:""},tx:(typeof SEED!=="undefined"?SEED:[])};show();render();
+  state={settings:{rate:16000,limitUSD:100,name:"",goalName:"",goalAmount:0},tx:(typeof SEED!=="undefined"?SEED:[])};show();render();
 }else{
   try{state=JSON.parse(store("w_state")||"null");pending=JSON.parse(store("w_pending")||"[]")||[]}catch(e){state=null;pending=[]}
   pin=store("w_pin")||"";
